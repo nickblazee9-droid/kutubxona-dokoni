@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kutubxona do‘koni</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f4f5f7; color: #141416; }
+    .header { background: #ffffff; padding: 12px 14px; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #eceef2; }
+    .search { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e5ec; background: #f7f8fa; font-size: 14px; outline: none; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; background: #ffffff; border-bottom: 1px solid #eceef2; }
+    .cat-btn { border: none; background: #f2f4f7; color: #141416; padding: 8px 12px; border-radius: 10px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: #7000ff; color: #ffffff; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 14px 80px; }
+    .card { background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .img-box { width: 100%; height: 150px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #666; border: 1px solid #f0f0f0; position: relative; }
+    .sold-out-badge { position: absolute; top: 8px; left: 8px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
+    .title { font-size: 13px; font-weight: 500; margin: 8px 0 4px; line-height: 1.3; }
+    .price { font-size: 14px; font-weight: 700; color: #141416; }
+    .sold-out-text { font-size: 12px; color: #ff3b30; font-weight: 600; margin-top: 4px; }
+    .zaruriyat-box { margin: 12px 14px; background: #ffffff; border-radius: 12px; padding: 14px; }
+    .zaruriyat-box input { width: 100%; padding: 10px; border: 1px solid #d9dce3; border-radius: 8px; margin: 8px 0; font-size: 14px; }
+    .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #7000ff; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <input id="searchInput" class="search" type="text" placeholder="Kitob nomini qidiring..." oninput="renderBooks()" />
+  </div>
+
+  <div class="cats" id="catsBar"></div>
+  <div class="grid" id="booksGrid"></div>
+
+  <div class="zaruriyat-box">
+    <b>Kerakli kitob topilmadimi? «Zaruriyat» qoldiring</b>
+    <input id="reqInput" type="text" placeholder="Kitob nomini yozing..." />
+    <button class="btn" onclick="sendRequest()">Zaruriyatga qo‘shish</button>
+    <p id="reqMsg" style="font-size:13px; color:#2e7d32; margin:8px 0 0;"></p>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) tg.expand();
+
+    const categories = ["Barchasi", "Badiiy asarlar", "O‘zbek adabiyoti", "Darslik kitoblar", "Kurs kitoblari"];
+    let activeCat = "Barchasi";
+
+    const books = [
+      { id: 1, cat: "O‘zbek adabiyoti", title: "Ikki eshik orasi", price: "48 000 so‘m", available: true },
+      { id: 2, cat: "Badiiy asarlar", title: "Atom odatlar", price: "55 000 so‘m", available: false },
+      { id: 3, cat: "Darslik kitoblar", title: "Iqtisodiyot nazariyasi", price: "62 000 so‘m", available: true },
+      { id: 4, cat: "Kurs kitoblari", title: "Axborot texnologiyalari", price: "40 000 so‘m", available: false }
+    ];
+
+    function renderCats() {
+      const bar = document.getElementById("catsBar");
+      bar.innerHTML = "";
+      categories.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "cat-btn" + (c === activeCat ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; renderCats(); renderBooks(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function renderBooks() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = "";
+
+      const filtered = books.filter(item => {
+        const matchCat = activeCat === "Barchasi" || item.cat === activeCat;
+        const matchQuery = !q || item.title.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="img-box">
+              ${!item.available ? '<span class="sold-out-badge">Hozir tugagan</span>' : ''}
+              <span>Muqova (Oq fon)</span>
+            </div>
+            <div class="title">${item.title}</div>
+          </div>
+          <div>
+            <div class="price">${item.price}</div>
+            ${!item.available ? '<div class="sold-out-text">Hozir tugagan</div>' : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function sendRequest() {
+      const val = document.getElementById("reqInput").value.trim();
+      const msg = document.getElementById("reqMsg");
+      if (!val) {
+        msg.style.color = "#c62828";
+        msg.textContent = "Kitob nomini kiriting.";
+        return;
+      }
+      msg.style.color = "#2e7d32";
+      msg.textContent = `"${val}" zaruriyat sifatida qayd etildi.`;
+      document.getElementById("reqInput").value = "";
+    }
+
+    renderCats();
+    renderBooks();
+  </script>
+</body>
+</html>
