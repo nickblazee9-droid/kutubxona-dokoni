@@ -3,66 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kutubxona do‘koni</title>
+  <title>NurZiyo Kutubxona Do‘koni</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #fbf0e6; color: #2d1e12; }
+    body { margin: 0; background: #fbf0e6; color: #2d1e12; padding-bottom: 24px; }
     .header { background: #fffaf5; padding: 12px 14px; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #ead8c7; display: flex; gap: 8px; align-items: center; }
     .search { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #dfc8b4; background: #fbf0e6; color: #2d1e12; font-size: 14px; outline: none; }
-    .admin-toggle { border: 1px solid #9c6b43; background: #fffaf5; color: #9c6b43; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .admin-toggle.active { background: #9c6b43; color: #ffffff; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; background: #fffaf5; border-bottom: 1px solid #ead8c7; }
-    .cat-btn { border: 1px solid #ead8c7; background: #fbf0e6; color: #4a3525; padding: 8px 12px; border-radius: 10px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; background: #fffaf5; border-bottom: 1px solid #ead8c7; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn { border: 1px solid #ead8c7; background: #fbf0e6; color: #4a3525; padding: 8px 13px; border-radius: 10px; font-size: 13px; white-space: nowrap; cursor: pointer; }
     .cat-btn.active { background: #9c6b43; color: #ffffff; border-color: #9c6b43; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 14px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 14px 16px; }
     .card { background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #efe0d1; box-shadow: 0 2px 6px rgba(107, 68, 35, 0.06); }
-    .img-box { width: 100%; height: 150px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #8c735b; border: 1px solid #f2e6da; position: relative; overflow: hidden; }
-    .img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .img-box { width: 100%; height: 165px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8c735b; border: 1px solid #f2e6da; position: relative; overflow: hidden; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; }
     .sold-out-badge { position: absolute; top: 8px; left: 8px; background: #c93b2b; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
-    .title { font-size: 13px; font-weight: 600; margin: 8px 0 4px; line-height: 1.3; color: #2d1e12; }
-    .price { font-size: 14px; font-weight: 700; color: #7a4e2d; }
-    .sold-out-text { font-size: 12px; color: #c93b2b; font-weight: 600; margin-top: 4px; }
-    .box { margin: 12px 14px; background: #fffaf5; border: 1px solid #ead8c7; border-radius: 12px; padding: 14px; }
-    .box input, .box select { width: 100%; padding: 10px; border: 1px solid #dfc8b4; background: #ffffff; border-radius: 8px; margin: 6px 0; font-size: 14px; color: #2d1e12; outline: none; }
-    .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #9c6b43; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 4px; }
-    .btn:active { background: #825634; }
-    .admin-panel { display: none; border: 1.5px solid #9c6b43; background: #fffaf5; }
-    .admin-panel.open { display: block; }
-    .admin-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ead8c7; font-size: 13px; gap: 6px; }
-    .mini-btn { border: 1px solid #9c6b43; background: #fbf0e6; color: #7a4e2d; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-    .mini-btn.del { border-color: #c93b2b; color: #c93b2b; background: #fff5f4; }
+    .cat-tag { font-size: 11px; color: #8c735b; margin-top: 7px; }
+    .title { font-size: 13.5px; font-weight: 600; margin: 3px 0 8px; line-height: 1.3; color: #2d1e12; }
+    .card-actions { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+    .price-ask-btn { width: 100%; padding: 8px; border: 1px solid #9c6b43; border-radius: 8px; background: #fbf0e6; color: #7a4e2d; font-weight: 600; font-size: 12.5px; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+    .order-btn { width: 100%; padding: 9px; border: none; border-radius: 8px; background: #9c6b43; color: #ffffff; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .order-btn:disabled { background: #cbb9a8; cursor: not-allowed; }
+    .box { margin: 10px 14px; background: #fffaf5; border: 1px solid #ead8c7; border-radius: 12px; padding: 14px; }
+    .box input { width: 100%; padding: 10px; border: 1px solid #dfc8b4; background: #ffffff; border-radius: 8px; margin: 8px 0; font-size: 14px; color: #2d1e12; outline: none; }
+    .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #9c6b43; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+
+    /* Qadoqlash tarifi oynasi (Modal) */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(45, 30, 18, 0.55); z-index: 50; align-items: flex-end; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fffaf5; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; border-top: 2px solid #9c6b43; animation: slideUp 0.2s ease; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .pack-option { border: 1.5px solid #dfc8b4; background: #ffffff; border-radius: 12px; padding: 12px; margin: 8px 0; cursor: pointer; transition: 0.15s; }
+    .pack-option.selected { border-color: #9c6b43; background: #fbf0e6; }
+    .pack-title { font-weight: 700; font-size: 14px; color: #2d1e12; }
+    .pack-desc { font-size: 12px; color: #6d5440; margin-top: 3px; }
+    .close-modal { float: right; background: none; border: none; font-size: 18px; color: #6d5440; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="header">
     <input id="searchInput" class="search" type="text" placeholder="Kitob nomini qidiring..." oninput="renderBooks()" />
-    <button id="adminBtn" class="admin-toggle" onclick="toggleAdmin()">+ Admin</button>
-  </div>
-
-  <!-- Admin uchun kitob qo'shish bo'limi -->
-  <div id="adminPanel" class="box admin-panel">
-    <b>📚 Yangi kitob qo‘shish (Admin)</b>
-    <input id="newTitle" type="text" placeholder="Kitob nomi (masalan: O‘tkan kunlar)" />
-    <select id="newCat">
-      <option value="O‘zbek adabiyoti">O‘zbek adabiyoti</option>
-      <option value="Badiiy asarlar">Badiiy asarlar</option>
-      <option value="Darslik kitoblar">Darslik kitoblar</option>
-      <option value="Kurs kitoblari">Kurs kitoblari</option>
-    </select>
-    <input id="newPrice" type="text" placeholder="Narxi (masalan: 50 000 so‘m)" />
-    <input id="newImg" type="text" placeholder="Rasm havolasi (ixtiyoriy)" />
-    <select id="newAvail">
-      <option value="true">Sotuvda bor</option>
-      <option value="false">Hozir tugagan</option>
-    </select>
-    <button class="btn" onclick="addBook()">Kitobni do‘konga qo‘shish</button>
-    <p id="adminMsg" style="font-size:13px; color:#2e7d32; margin:8px 0 4px;"></p>
-
-    <div style="margin-top:12px;">
-      <b>Mavjud kitoblarni boshqarish:</b>
-      <div id="adminBookList"></div>
-    </div>
   </div>
 
   <div class="cats" id="catsBar"></div>
@@ -75,99 +56,66 @@
     <p id="reqMsg" style="font-size:13px; color:#2e7d32; margin:8px 0 0;"></p>
   </div>
 
+  <!-- 3 xil qadoqlash tarifi tanlash oynasi -->
+  <div id="packModal" class="modal-bg">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+      <div style="font-size:16px; font-weight:700; color:#2d1e12;">🎁 Qadoqlash tarifini tanlang</div>
+      <div id="selectedBookLabel" style="font-size:13px; color:#7a4e2d; margin:4px 0 10px; font-weight:600;"></div>
+
+      <div class="pack-option selected" onclick="selectPack(this, 'Oddiy qadoqlash')">
+        <div class="pack-title">1. Oddiy qadoqlash</div>
+        <div class="pack-desc">Standart himoya qog‘ozida tartibli qadoqlash</div>
+      </div>
+
+      <div class="pack-option" onclick="selectPack(this, 'Sovg‘abop (Premium) qadoqlash')">
+        <div class="pack-title">2. Sovg‘abop (Premium) qadoqlash</div>
+        <div class="pack-desc">Maxsus dizayn qog‘ozi, lenta va xatcho‘p (zakladka) bilan</div>
+      </div>
+
+      <div class="pack-option" onclick="selectPack(this, 'VIP Maxsus qadoqlash')">
+        <div class="pack-title">3. VIP Maxsus qadoqlash</div>
+        <div class="pack-desc">Sovg‘a qutisi, tabriknoma (otkritka) va bayramona bezaklar bilan</div>
+      </div>
+
+      <button class="btn" style="margin-top:10px;" onclick="confirmOrder()">Davom etish (Telefon raqam ulashish) →</button>
+    </div>
+  </div>
+
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) tg.expand();
 
-    const ADMIN_PASS = "1234";
-    let isAdmin = false;
-
-    const categories = ["Barchasi", "Badiiy asarlar", "O‘zbek adabiyoti", "Darslik kitoblar", "Kurs kitoblari"];
+    const ADMIN_USERNAME = "Amu_nur_ziyo";
+    const categories = ["Barchasi", "Diniy kitoblar", "O‘zbek adabiyoti", "Jahon adabiyoti", "Shaxsiy rivojlanish"];
     let activeCat = "Barchasi";
+    let chosenBook = "";
+    let chosenPack = "Oddiy qadoqlash";
 
+    // Boshlang'ich namuna kitoblar (Admin bot orqali qo'shgan kitoblar avtomatik ustiga qo'shiladi)
     const defaultBooks = [
-      { id: 1, cat: "O‘zbek adabiyoti", title: "Ikki eshik orasi", price: "48 000 so‘m", available: true, img: "" },
-      { id: 2, cat: "Badiiy asarlar", title: "Atom odatlar", price: "55 000 so‘m", available: false, img: "" },
-      { id: 3, cat: "Darslik kitoblar", title: "Iqtisodiyot nazariyasi", price: "62 000 so‘m", available: true, img: "" },
-      { id: 4, cat: "Kurs kitoblari", title: "Axborot texnologiyalari", price: "40 000 so‘m", available: false, img: "" }
+      { id: 1, cat: "Diniy kitoblar", title: "Saodat asri qissalari", available: true, img: "" },
+      { id: 2, cat: "O‘zbek adabiyoti", title: "Ikki eshik orasi", available: true, img: "" },
+      { id: 3, cat: "Jahon adabiyoti", title: "Alkimyogar", available: true, img: "" },
+      { id: 4, cat: "Shaxsiy rivojlanish", title: "Atom odatlar", available: false, img: "" }
     ];
 
-    let books = JSON.parse(localStorage.getItem("kutubxona_books")) || defaultBooks;
-
-    function saveBooks() {
-      localStorage.setItem("kutubxona_books", JSON.stringify(books));
-    }
-
-    function toggleAdmin() {
-      const panel = document.getElementById("adminPanel");
-      const btn = document.getElementById("adminBtn");
-      if (!isAdmin) {
-        const pass = prompt("Admin parolini kiriting:");
-        if (pass !== ADMIN_PASS) {
-          alert("Parol noto‘g‘ri!");
-          return;
+    // URL parametr orqali bot bazasidan kelgan kitoblarni o'qish
+    function loadBooksFromBot() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const encoded = params.get("books");
+        if (encoded) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (Array.isArray(decoded) && decoded.length > 0) {
+            return decoded;
+          }
         }
-        isAdmin = true;
-      }
-      panel.classList.toggle("open");
-      btn.classList.toggle("active");
-      renderAdminList();
+      } catch (e) { console.log(e); }
+      return defaultBooks;
     }
 
-    function addBook() {
-      const title = document.getElementById("newTitle").value.trim();
-      const cat = document.getElementById("newCat").value;
-      const price = document.getElementById("newPrice").value.trim();
-      const img = document.getElementById("newImg").value.trim();
-      const available = document.getElementById("newAvail").value === "true";
-      const msg = document.getElementById("adminMsg");
-
-      if (!title || !price) {
-        msg.style.color = "#c93b2b";
-        msg.textContent = "Kitob nomi va narxini kiriting.";
-        return;
-      }
-
-      books.unshift({ id: Date.now(), cat, title, price, available, img });
-      saveBooks();
-      renderBooks();
-      renderAdminList();
-
-      document.getElementById("newTitle").value = "";
-      document.getElementById("newPrice").value = "";
-      document.getElementById("newImg").value = "";
-      msg.style.color = "#2e7d32";
-      msg.textContent = `"${title}" do‘konga qo‘shildi!`;
-    }
-
-    function toggleStatus(id) {
-      const b = books.find(x => x.id === id);
-      if (b) { b.available = !b.available; saveBooks(); renderBooks(); renderAdminList(); }
-    }
-
-    function deleteBook(id) {
-      books = books.filter(x => x.id !== id);
-      saveBooks();
-      renderBooks();
-      renderAdminList();
-    }
-
-    function renderAdminList() {
-      const list = document.getElementById("adminBookList");
-      list.innerHTML = "";
-      books.forEach(b => {
-        const row = document.createElement("div");
-        row.className = "admin-item";
-        row.innerHTML = `
-          <span><b>${b.title}</b> (${b.available ? "Bor" : "Tugagan"})</span>
-          <div style="display:flex; gap:4px;">
-            <button class="mini-btn" onclick="toggleStatus(${b.id})">Holat</button>
-            <button class="mini-btn del" onclick="deleteBook(${b.id})">O‘chirish</button>
-          </div>
-        `;
-        list.appendChild(row);
-      });
-    }
+    const books = loadBooksFromBot();
 
     function renderCats() {
       const bar = document.getElementById("catsBar");
@@ -179,6 +127,40 @@
         b.onclick = () => { activeCat = c; renderCats(); renderBooks(); };
         bar.appendChild(b);
       });
+    }
+
+    function openOrderModal(title) {
+      chosenBook = title;
+      chosenPack = "Oddiy qadoqlash";
+      document.getElementById("selectedBookLabel").textContent = `Tanlangan kitob: «${title}»`;
+      document.querySelectorAll(".pack-option").forEach((el, idx) => {
+        el.classList.toggle("selected", idx === 0);
+      });
+      document.getElementById("packModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("packModal").classList.remove("open");
+    }
+
+    function selectPack(el, packName) {
+      chosenPack = packName;
+      document.querySelectorAll(".pack-option").forEach(x => x.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function confirmOrder() {
+      const payload = JSON.stringify({
+        action: "order_book",
+        book_title: chosenBook,
+        packaging: chosenPack
+      });
+      if (tg) {
+        tg.sendData(payload);
+      } else {
+        alert(`Buyurtma yuborildi:\nKitob: ${chosenBook}\nTarif: ${chosenPack}`);
+        closeModal();
+      }
     }
 
     function renderBooks() {
@@ -193,19 +175,26 @@
       });
 
       filtered.forEach(item => {
+        const askText = encodeURIComponent(`Assalomu alaykum! "${item.title}" kitobining narxini bilmoqchi edim.`);
+        const dmLink = `https://t.me/${ADMIN_USERNAME}?text=${askText}`;
+        const safeTitle = item.title.replace(/'/g, "\\'");
+
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div>
             <div class="img-box">
               ${!item.available ? '<span class="sold-out-badge">Hozir tugagan</span>' : ''}
-              ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : '<span>Muqova (Oq fon)</span>'}
+              ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : '<span>Kitob muqovasi</span>'}
             </div>
+            <div class="cat-tag">${item.cat}</div>
             <div class="title">${item.title}</div>
           </div>
-          <div>
-            <div class="price">${item.price}</div>
-            ${!item.available ? '<div class="sold-out-text">Hozir tugagan</div>' : ''}
+          <div class="card-actions">
+            <a class="price-ask-btn" href="${dmLink}" target="_blank">💬 Narxini bilish</a>
+            <button class="order-btn" ${!item.available ? 'disabled' : ''} onclick="openOrderModal('${safeTitle}')">
+              ${item.available ? '🛍 Buyurtma berish' : 'Hozir tugagan'}
+            </button>
           </div>
         `;
         grid.appendChild(card);
@@ -220,8 +209,11 @@
         msg.textContent = "Kitob nomini kiriting.";
         return;
       }
+      if (tg) {
+        tg.sendData(JSON.stringify({ action: "book_request", title: val }));
+      }
       msg.style.color = "#2e7d32";
-      msg.textContent = `"${val}" zaruriyat sifatida qayd etildi.`;
+      msg.textContent = `"${val}" zaruriyat sifatida adminga yuborildi.`;
       document.getElementById("reqInput").value = "";
     }
 
