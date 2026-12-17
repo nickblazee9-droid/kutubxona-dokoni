@@ -26,12 +26,5 @@
     "title": "Alkimyogar",
     "available": true,
     "img": ""
-  },
-  {
-    "id": 4,
-    "cat": "Shaxsiy rivojlanish",
-    "title": "Atom odatlar",
-    "available": false,
-    "img": ""
   }
 ]
