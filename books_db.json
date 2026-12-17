@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "cat": "Diniy kitoblar",
+    "title": "Saodat asri qissalari",
+    "available": true,
+    "img": ""
+  },
+  {
+    "id": 2,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Ikki eshik orasi",
+    "available": true,
+    "img": ""
+  },
+  {
+    "id": 3,
+    "cat": "Jahon adabiyoti",
+    "title": "Alkimyogar",
+    "available": true,
+    "img": ""
+  },
+  {
+    "id": 4,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Atom odatlar",
+    "available": false,
+    "img": ""
+  }
+]
