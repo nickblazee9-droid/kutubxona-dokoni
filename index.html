@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>NurZiyo Kutubxona Do‘koni</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -16,9 +19,9 @@
     .cat-btn.active { background: #9c6b43; color: #ffffff; border-color: #9c6b43; font-weight: 600; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 14px 16px; }
     .card { background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #efe0d1; box-shadow: 0 2px 6px rgba(107, 68, 35, 0.06); }
-    .img-box { width: 100%; height: 165px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8c735b; border: 1px solid #f2e6da; position: relative; overflow: hidden; }
-    .img-box img { width: 100%; height: 100%; object-fit: cover; }
-    .sold-out-badge { position: absolute; top: 8px; left: 8px; background: #c93b2b; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
+    .img-box { width: 100%; height: 190px; background: #f7f8fa; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8c735b; border: 1px solid #f2e6da; position: relative; overflow: hidden; }
+    .img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .sold-out-badge { position: absolute; top: 8px; left: 8px; background: #c93b2b; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; z-index: 2; }
     .cat-tag { font-size: 11px; color: #8c735b; margin-top: 7px; }
     .title { font-size: 13.5px; font-weight: 600; margin: 3px 0 8px; line-height: 1.3; color: #2d1e12; }
     .card-actions { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
@@ -26,6 +29,7 @@
     .order-btn { width: 100%; padding: 9px; border: none; border-radius: 8px; background: #2e7d32; color: #ffffff; font-weight: 600; font-size: 12.5px; cursor: pointer; }
     .order-btn:active { background: #256428; }
     .order-btn:disabled { background: #cbb9a8; cursor: not-allowed; }
+    .status-msg { grid-column: 1 / -1; text-align: center; padding: 28px 14px; background: #fffaf5; border: 1px solid #ead8c7; border-radius: 12px; color: #6d5440; font-size: 14px; }
     .box { margin: 10px 14px; background: #fffaf5; border: 1px solid #ead8c7; border-radius: 12px; padding: 14px; }
     .box input { width: 100%; padding: 10px; border: 1px solid #dfc8b4; background: #ffffff; border-radius: 8px; margin: 8px 0; font-size: 14px; color: #2d1e12; outline: none; }
     .btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #9c6b43; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -86,36 +90,75 @@
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) tg.expand();
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     const ADMIN_USERNAME = "Amu_nur_ziyo";
     const categories = ["Barchasi", "Diniy kitoblar", "O‘zbek adabiyoti", "Jahon adabiyoti", "Shaxsiy rivojlanish"];
+    const DB_URLS = [
+      "./books_db.json",
+      "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/books_db.json"
+    ];
+
     let activeCat = "Barchasi";
     let chosenBook = "";
     let chosenPack = "Oddiy qadoqlash";
+    let books = [];
+    let isLoading = true;
+    let loadError = false;
 
-    const defaultBooks = [
-      { id: 1, cat: "Diniy kitoblar", title: "Saodat asri qissalari", available: true, img: "" },
-      { id: 2, cat: "O‘zbek adabiyoti", title: "Ikki eshik orasi", available: true, img: "" },
-      { id: 3, cat: "Jahon adabiyoti", title: "Alkimyogar", available: true, img: "" },
-      { id: 4, cat: "Shaxsiy rivojlanish", title: "Atom odatlar", available: false, img: "" }
-    ];
-
-    function loadBooksFromBot() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const encoded = params.get("books");
-        if (encoded) {
-          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
-          if (Array.isArray(decoded) && decoded.length > 0) {
-            return decoded;
-          }
-        }
-      } catch (e) { console.log(e); }
-      return defaultBooks;
+    function createPlaceholder() {
+      const span = document.createElement("span");
+      span.textContent = "Kitob muqovasi";
+      return span;
     }
 
-    const books = loadBooksFromBot();
+    function createBookImage(item) {
+      const img = document.createElement("img");
+      img.alt = item.title || "Kitob muqovasi";
+      img.loading = "lazy";
+      let triedFallback = false;
+      img.onerror = () => {
+        if (!triedFallback && typeof item.img === "string" && item.img.includes("/images/")) {
+          triedFallback = true;
+          const fileName = item.img.split("/images/").pop().split("?")[0];
+          img.src = `./images/${fileName}`;
+        } else {
+          img.replaceWith(createPlaceholder());
+        }
+      };
+      img.src = item.img;
+      return img;
+    }
+
+    async function loadBooks() {
+      isLoading = true;
+      loadError = false;
+      renderBooks();
+
+      const cacheBust = `t=${Date.now()}`;
+      for (const baseUrl of DB_URLS) {
+        try {
+          const resp = await fetch(`${baseUrl}?${cacheBust}`, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          if (Array.isArray(data)) {
+            books = data;
+            isLoading = false;
+            renderBooks();
+            return;
+          }
+        } catch (e) {
+          console.log("Baza yuklash xatosi:", baseUrl, e);
+        }
+      }
+
+      isLoading = false;
+      loadError = true;
+      renderBooks();
+    }
 
     function renderCats() {
       const bar = document.getElementById("catsBar");
@@ -124,7 +167,11 @@
         const b = document.createElement("button");
         b.className = "cat-btn" + (c === activeCat ? " active" : "");
         b.textContent = c;
-        b.onclick = () => { activeCat = c; renderCats(); renderBooks(); };
+        b.onclick = () => {
+          activeCat = c;
+          renderCats();
+          renderBooks();
+        };
         bar.appendChild(b);
       });
     }
@@ -164,39 +211,104 @@
     }
 
     function renderBooks() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const grid = document.getElementById("booksGrid");
       grid.innerHTML = "";
 
+      if (isLoading) {
+        const msg = document.createElement("div");
+        msg.className = "status-msg";
+        msg.textContent = "⏳ Kitoblar yuklanmoqda...";
+        grid.appendChild(msg);
+        return;
+      }
+
+      if (loadError) {
+        const msg = document.createElement("div");
+        msg.className = "status-msg";
+        const p = document.createElement("div");
+        p.style.marginBottom = "10px";
+        p.textContent = "Kitoblar ro‘yxatini yuklab bo‘lmadi. Internetni tekshirib qayta urinib ko‘ring.";
+        const retryBtn = document.createElement("button");
+        retryBtn.className = "btn";
+        retryBtn.textContent = "🔄 Qayta yuklash";
+        retryBtn.onclick = loadBooks;
+        msg.appendChild(p);
+        msg.appendChild(retryBtn);
+        grid.appendChild(msg);
+        return;
+      }
+
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = books.filter(item => {
         const matchCat = activeCat === "Barchasi" || item.cat === activeCat;
-        const matchQuery = !q || item.title.toLowerCase().includes(q);
+        const matchQuery = !q || (item.title || "").toLowerCase().includes(q);
         return matchCat && matchQuery;
       });
 
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "status-msg";
+        empty.textContent = q
+          ? "Qidiruv bo‘yicha kitob topilmadi."
+          : "Bu bo‘limda hozircha kitoblar yo‘q.";
+        grid.appendChild(empty);
+        return;
+      }
+
       filtered.forEach(item => {
-        const askText = encodeURIComponent(`Assalomu alaykum! "${item.title}" kitobining narxini bilmoqchi edim.`);
+        const title = item.title || "Nomsiz kitob";
+        const isAvailable = item.available !== false;
+        const askText = encodeURIComponent(`Assalomu alaykum! "${title}" kitobining narxini bilmoqchi edim.`);
         const dmLink = `https://t.me/${ADMIN_USERNAME}?text=${askText}`;
-        const safeTitle = item.title.replace(/'/g, "\\'");
 
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="img-box">
-              ${!item.available ? '<span class="sold-out-badge">Hozir tugagan</span>' : ''}
-              ${item.img ? `<img src="${item.img}" alt="${item.title}" />` : '<span>Kitob muqovasi</span>'}
-            </div>
-            <div class="cat-tag">${item.cat}</div>
-            <div class="title">${item.title}</div>
-          </div>
-          <div class="card-actions">
-            <a class="price-ask-btn" href="${dmLink}" target="_blank">💬 Narxini bilish</a>
-            <button class="order-btn" ${!item.available ? 'disabled' : ''} onclick="openOrderModal('${safeTitle}')">
-              ${item.available ? '🛍 Buyurtma berish' : 'Hozir tugagan'}
-            </button>
-          </div>
-        `;
+
+        const top = document.createElement("div");
+        const imgBox = document.createElement("div");
+        imgBox.className = "img-box";
+        if (!isAvailable) {
+          const badge = document.createElement("span");
+          badge.className = "sold-out-badge";
+          badge.textContent = "Hozir tugagan";
+          imgBox.appendChild(badge);
+        }
+        imgBox.appendChild(item.img ? createBookImage(item) : createPlaceholder());
+
+        const catTag = document.createElement("div");
+        catTag.className = "cat-tag";
+        catTag.textContent = item.cat || "";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "title";
+        titleEl.textContent = title;
+
+        top.appendChild(imgBox);
+        top.appendChild(catTag);
+        top.appendChild(titleEl);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const askLink = document.createElement("a");
+        askLink.className = "price-ask-btn";
+        askLink.href = dmLink;
+        askLink.target = "_blank";
+        askLink.textContent = "💬 Narxini bilish";
+
+        const orderBtn = document.createElement("button");
+        orderBtn.className = "order-btn";
+        orderBtn.disabled = !isAvailable;
+        orderBtn.textContent = isAvailable ? "🛍 Buyurtma berish" : "Hozir tugagan";
+        if (isAvailable) {
+          orderBtn.addEventListener("click", () => openOrderModal(title));
+        }
+
+        actions.appendChild(askLink);
+        actions.appendChild(orderBtn);
+
+        card.appendChild(top);
+        card.appendChild(actions);
         grid.appendChild(card);
       });
     }
@@ -218,7 +330,7 @@
     }
 
     renderCats();
-    renderBooks();
+    loadBooks();
   </script>
 </body>
 </html>
