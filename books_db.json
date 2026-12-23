@@ -1,5 +1,12 @@
 [
   {
+    "id": 10,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Munavvar qorining soʻngi nidosi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798003603023.jpg"
+  },
+  {
     "id": 9,
     "cat": "O‘zbek adabiyoti",
     "title": "Qanday qullik tushdi",
