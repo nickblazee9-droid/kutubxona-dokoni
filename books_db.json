@@ -1,5 +1,12 @@
 [
   {
+    "id": 7,
+    "cat": "Jahon adabiyoti",
+    "title": "Ikigay",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798001564971.jpg"
+  },
+  {
     "id": 6,
     "cat": "Jahon adabiyoti",
     "title": "Meni nega sevmading",
