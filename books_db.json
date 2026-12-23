@@ -1,5 +1,12 @@
 [
   {
+    "id": 6,
+    "cat": "Jahon adabiyoti",
+    "title": "Meni nega sevmading",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798001242749.jpg"
+  },
+  {
     "id": 5,
     "cat": "O‘zbek adabiyoti",
     "title": "Hayot abadiy",
