@@ -1,5 +1,12 @@
 [
   {
+    "id": 3,
+    "cat": "Jahon adabiyoti",
+    "title": "Sevgi eleksiri",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798001139879.jpg"
+  },
+  {
     "id": 2,
     "cat": "Jahon adabiyoti",
     "title": "Yashamoq sokinlik istar",
