@@ -1,5 +1,12 @@
 [
   {
+    "id": 15,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Qizlarjon",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798086650877.jpg"
+  },
+  {
     "id": 14,
     "cat": "Jahon adabiyoti",
     "title": "Jimjit hayqiriq",
