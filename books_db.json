@@ -1,5 +1,12 @@
 [
   {
+    "id": 68,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Yoq deya olish sanati",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798105073053.jpg"
+  },
+  {
     "id": 67,
     "cat": "Jahon adabiyoti",
     "title": "Yashamoq",
