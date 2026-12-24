@@ -1,5 +1,12 @@
 [
   {
+    "id": 44,
+    "cat": "O‘zbek adabiyoti",
+    "title": "UFQ",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798093555380.jpg"
+  },
+  {
     "id": 43,
     "cat": "Jahon adabiyoti",
     "title": "kovak",
