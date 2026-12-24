@@ -1,5 +1,12 @@
 [
   {
+    "id": 101,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Kimning tashvishi yoq",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798110398492.jpg"
+  },
+  {
     "id": 100,
     "cat": "Jahon adabiyoti",
     "title": "Halqa",
