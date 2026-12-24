@@ -1,5 +1,12 @@
 [
   {
+    "id": 80,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Ko’hna Afsona",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798107040165.jpg"
+  },
+  {
     "id": 79,
     "cat": "O‘zbek adabiyoti",
     "title": "O’tkan kunlar",
