@@ -1,5 +1,12 @@
 [
   {
+    "id": 77,
+    "cat": "Jahon adabiyoti",
+    "title": "Insonlikdan mosuvo",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798106867634.jpg"
+  },
+  {
     "id": 76,
     "cat": "O‘zbek adabiyoti",
     "title": "Qatlnoma",
