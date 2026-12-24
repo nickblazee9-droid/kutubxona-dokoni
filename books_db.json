@@ -1,5 +1,12 @@
 [
   {
+    "id": 41,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "rejali ayol",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089435871.jpg"
+  },
+  {
     "id": 40,
     "cat": "Jahon adabiyoti",
     "title": "Òlsang kim yiglaydi",
