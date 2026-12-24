@@ -1,5 +1,12 @@
 [
   {
+    "id": 36,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Otoyining tugilgan yili",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089030966.jpg"
+  },
+  {
     "id": 35,
     "cat": "Jahon adabiyoti",
     "title": "Garov",
