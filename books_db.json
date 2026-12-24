@@ -1,5 +1,12 @@
 [
   {
+    "id": 33,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Sudxòrning òlimi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088917469.jpg"
+  },
+  {
     "id": 32,
     "cat": "Jahon adabiyoti",
     "title": "Devona",
