@@ -1,5 +1,12 @@
 [
   {
+    "id": 26,
+    "cat": "Jahon adabiyoti",
+    "title": "Seni onang kabi emassan",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088151819.jpg"
+  },
+  {
     "id": 25,
     "cat": "O‘zbek adabiyoti",
     "title": "Mehrobdan chayon",
