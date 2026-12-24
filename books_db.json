@@ -1,5 +1,12 @@
 [
   {
+    "id": 38,
+    "cat": "Jahon adabiyoti",
+    "title": "Solihlar izidan",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089178918.jpg"
+  },
+  {
     "id": 37,
     "cat": "Jahon adabiyoti",
     "title": "Òlik uydan maktublar",
