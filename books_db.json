@@ -1,5 +1,12 @@
 [
   {
+    "id": 88,
+    "cat": "Diniy kitoblar",
+    "title": "Gurur",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109311573.jpg"
+  },
+  {
     "id": 87,
     "cat": "Diniy kitoblar",
     "title": "Yosh qizga nasihat",
