@@ -1,5 +1,12 @@
 [
   {
+    "id": 98,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Odam bo’lish qiyin",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798110069490.jpg"
+  },
+  {
     "id": 97,
     "cat": "Diniy kitoblar",
     "title": "Nafs",
