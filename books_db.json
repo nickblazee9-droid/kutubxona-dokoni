@@ -1,5 +1,12 @@
 [
   {
+    "id": 54,
+    "cat": "Jahon adabiyoti",
+    "title": "Xandonpista nazariyasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798099666183.jpg"
+  },
+  {
     "id": 53,
     "cat": "Jahon adabiyoti",
     "title": "Bilganingizda edi",
