@@ -1,5 +1,12 @@
 [
   {
+    "id": 78,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Ot kishnagan oqshom",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798106911452.jpg"
+  },
+  {
     "id": 77,
     "cat": "Jahon adabiyoti",
     "title": "Insonlikdan mosuvo",
