@@ -1,5 +1,12 @@
 [
   {
+    "id": 60,
+    "cat": "Jahon adabiyoti",
+    "title": "Agar yashasam",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104467252.jpg"
+  },
+  {
     "id": 59,
     "cat": "Jahon adabiyoti",
     "title": "Qaysar",
