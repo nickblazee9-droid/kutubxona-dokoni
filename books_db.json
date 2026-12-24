@@ -1,5 +1,12 @@
 [
   {
+    "id": 66,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Harvard metodi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104889152.jpg"
+  },
+  {
     "id": 65,
     "cat": "Diniy kitoblar",
     "title": "Yosh yigitga nasixat",
