@@ -1,5 +1,12 @@
 [
   {
+    "id": 97,
+    "cat": "Diniy kitoblar",
+    "title": "Nafs",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798110016759.jpg"
+  },
+  {
     "id": 96,
     "cat": "Diniy kitoblar",
     "title": "Nafs muolajasi",
