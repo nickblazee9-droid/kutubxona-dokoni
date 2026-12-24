@@ -1,5 +1,12 @@
 [
   {
+    "id": 24,
+    "cat": "Jahon adabiyoti",
+    "title": "Meni kuchliroq sev",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088070035.jpg"
+  },
+  {
     "id": 23,
     "cat": "Jahon adabiyoti",
     "title": "Yoz bulutlari",
