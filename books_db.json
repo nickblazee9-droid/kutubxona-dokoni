@@ -1,5 +1,12 @@
 [
   {
+    "id": 52,
+    "cat": "Jahon adabiyoti",
+    "title": "Maxfiy urush",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798098818988.jpg"
+  },
+  {
     "id": 51,
     "cat": "Shaxsiy rivojlanish",
     "title": "Buyuk Getspi",
