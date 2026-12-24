@@ -1,5 +1,12 @@
 [
   {
+    "id": 43,
+    "cat": "Jahon adabiyoti",
+    "title": "kovak",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089730156.jpg"
+  },
+  {
     "id": 42,
     "cat": "Jahon adabiyoti",
     "title": "jazo koloniyasi",
