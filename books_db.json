@@ -1,5 +1,12 @@
 [
   {
+    "id": 86,
+    "cat": "Diniy kitoblar",
+    "title": "Alloh sari 20 bekat",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798108511254.jpg"
+  },
+  {
     "id": 85,
     "cat": "Jahon adabiyoti",
     "title": "Qulogim senda qizim",
