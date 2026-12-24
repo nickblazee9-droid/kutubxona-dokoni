@@ -1,5 +1,12 @@
 [
   {
+    "id": 74,
+    "cat": "Diniy kitoblar",
+    "title": "Ishqning mehrobi yusuf",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798105842238.jpg"
+  },
+  {
     "id": 73,
     "cat": "Jahon adabiyoti",
     "title": "Fotimaning bolasi",
