@@ -1,5 +1,12 @@
 [
   {
+    "id": 32,
+    "cat": "Jahon adabiyoti",
+    "title": "Devona",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088583430.jpg"
+  },
+  {
     "id": 31,
     "cat": "O‘zbek adabiyoti",
     "title": "Otamdan qolgan dalalar",
