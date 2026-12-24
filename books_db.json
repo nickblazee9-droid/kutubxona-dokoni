@@ -1,5 +1,12 @@
 [
   {
+    "id": 58,
+    "cat": "Jahon adabiyoti",
+    "title": "Darbadar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104019334.jpg"
+  },
+  {
     "id": 57,
     "cat": "Shaxsiy rivojlanish",
     "title": "Seni toliqtiradigan hamma narsadan voz kech",
