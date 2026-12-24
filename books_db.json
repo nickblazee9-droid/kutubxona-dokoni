@@ -1,5 +1,12 @@
 [
   {
+    "id": 87,
+    "cat": "Diniy kitoblar",
+    "title": "Yosh qizga nasihat",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798108607445.jpg"
+  },
+  {
     "id": 86,
     "cat": "Diniy kitoblar",
     "title": "Alloh sari 20 bekat",
