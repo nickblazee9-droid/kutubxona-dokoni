@@ -1,5 +1,12 @@
 [
   {
+    "id": 73,
+    "cat": "Jahon adabiyoti",
+    "title": "Fotimaning bolasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798105788756.jpg"
+  },
+  {
     "id": 72,
     "cat": "Jahon adabiyoti",
     "title": "Maxfiy hujjatlar",
