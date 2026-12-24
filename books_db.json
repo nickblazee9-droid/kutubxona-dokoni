@@ -1,5 +1,12 @@
 [
   {
+    "id": 21,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "tadbirkor",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798087806235.jpg"
+  },
+  {
     "id": 20,
     "cat": "Shaxsiy rivojlanish",
     "title": "Bir varaqli marketing reja",
