@@ -1,5 +1,12 @@
 [
   {
+    "id": 42,
+    "cat": "Jahon adabiyoti",
+    "title": "jazo koloniyasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089490254.jpg"
+  },
+  {
     "id": 41,
     "cat": "Shaxsiy rivojlanish",
     "title": "rejali ayol",
