@@ -1,5 +1,12 @@
 [
   {
+    "id": 45,
+    "cat": "Jahon adabiyoti",
+    "title": "Men hechman",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798093889936.jpg"
+  },
+  {
     "id": 44,
     "cat": "O‘zbek adabiyoti",
     "title": "UFQ",
