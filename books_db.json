@@ -1,5 +1,12 @@
 [
   {
+    "id": 92,
+    "cat": "Jahon adabiyoti",
+    "title": "Faryod",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109653547.jpg"
+  },
+  {
     "id": 91,
     "cat": "Diniy kitoblar",
     "title": "Abu Xomid Gazzoliy",
