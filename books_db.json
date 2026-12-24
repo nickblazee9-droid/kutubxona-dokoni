@@ -1,5 +1,12 @@
 [
   {
+    "id": 89,
+    "cat": "Diniy kitoblar",
+    "title": "Inshiroh",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109441169.jpg"
+  },
+  {
     "id": 88,
     "cat": "Diniy kitoblar",
     "title": "Gurur",
