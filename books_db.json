@@ -1,5 +1,12 @@
 [
   {
+    "id": 63,
+    "cat": "Jahon adabiyoti",
+    "title": "Yassiyurt",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104628066.jpg"
+  },
+  {
     "id": 62,
     "cat": "Jahon adabiyoti",
     "title": "Sevgi gipotezasi",
