@@ -1,5 +1,12 @@
 [
   {
+    "id": 37,
+    "cat": "Jahon adabiyoti",
+    "title": "Òlik uydan maktublar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089131697.jpg"
+  },
+  {
     "id": 36,
     "cat": "O‘zbek adabiyoti",
     "title": "Otoyining tugilgan yili",
