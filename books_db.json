@@ -1,5 +1,12 @@
 [
   {
+    "id": 27,
+    "cat": "Jahon adabiyoti",
+    "title": "Voz kecholmaslik qarori",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088192654.jpg"
+  },
+  {
     "id": 26,
     "cat": "Jahon adabiyoti",
     "title": "Seni onang kabi emassan",
