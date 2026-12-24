@@ -1,5 +1,12 @@
 [
   {
+    "id": 30,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Kafansiz kómilganlar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088511906.jpg"
+  },
+  {
     "id": 29,
     "cat": "Jahon adabiyoti",
     "title": "Don Kixotning sarguzashtlari",
