@@ -1,5 +1,12 @@
 [
   {
+    "id": 96,
+    "cat": "Diniy kitoblar",
+    "title": "Nafs muolajasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109949959.jpg"
+  },
+  {
     "id": 95,
     "cat": "Jahon adabiyoti",
     "title": "Sening aybing emas",
