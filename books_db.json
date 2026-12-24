@@ -1,5 +1,12 @@
 [
   {
+    "id": 31,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Otamdan qolgan dalalar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088558334.jpg"
+  },
+  {
     "id": 30,
     "cat": "O‘zbek adabiyoti",
     "title": "Kafansiz kómilganlar",
