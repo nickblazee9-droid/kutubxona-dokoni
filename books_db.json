@@ -1,5 +1,12 @@
 [
   {
+    "id": 50,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "diplomatik zabt etish",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798096436117.jpg"
+  },
+  {
     "id": 49,
     "cat": "Shaxsiy rivojlanish",
     "title": "Yumshoq kuch",
