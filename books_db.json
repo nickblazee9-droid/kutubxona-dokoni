@@ -1,5 +1,12 @@
 [
   {
+    "id": 93,
+    "cat": "Jahon adabiyoti",
+    "title": "Barchaning yarasi oiladir",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109721643.jpg"
+  },
+  {
     "id": 92,
     "cat": "Jahon adabiyoti",
     "title": "Faryod",
