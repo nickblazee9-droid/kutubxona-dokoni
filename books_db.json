@@ -1,5 +1,12 @@
 [
   {
+    "id": 91,
+    "cat": "Diniy kitoblar",
+    "title": "Abu Xomid Gazzoliy",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109589578.jpg"
+  },
+  {
     "id": 90,
     "cat": "Diniy kitoblar",
     "title": "Xolid Ibn Valid",
