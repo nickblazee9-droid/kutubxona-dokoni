@@ -1,5 +1,12 @@
 [
   {
+    "id": 28,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Navoiy",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088228140.jpg"
+  },
+  {
     "id": 27,
     "cat": "Jahon adabiyoti",
     "title": "Voz kecholmaslik qarori",
