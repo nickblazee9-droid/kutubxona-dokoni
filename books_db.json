@@ -1,5 +1,12 @@
 [
   {
+    "id": 65,
+    "cat": "Diniy kitoblar",
+    "title": "Yosh yigitga nasixat",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104768496.jpg"
+  },
+  {
     "id": 64,
     "cat": "Jahon adabiyoti",
     "title": "Binafsha shulasi 2",
