@@ -1,5 +1,12 @@
 [
   {
+    "id": 79,
+    "cat": "O‘zbek adabiyoti",
+    "title": "O’tkan kunlar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798106969486.jpg"
+  },
+  {
     "id": 78,
     "cat": "O‘zbek adabiyoti",
     "title": "Ot kishnagan oqshom",
