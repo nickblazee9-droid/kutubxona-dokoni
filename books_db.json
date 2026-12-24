@@ -1,5 +1,12 @@
 [
   {
+    "id": 70,
+    "cat": "Jahon adabiyoti",
+    "title": "Lanatlangan qiz",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798105575792.jpg"
+  },
+  {
     "id": 69,
     "cat": "Jahon adabiyoti",
     "title": "Ayriliqdan bir qadam oldin",
