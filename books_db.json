@@ -1,5 +1,12 @@
 [
   {
+    "id": 16,
+    "cat": "Jahon adabiyoti",
+    "title": "Binafsha shulasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798086695338.jpg"
+  },
+  {
     "id": 15,
     "cat": "O‘zbek adabiyoti",
     "title": "Qizlarjon",
