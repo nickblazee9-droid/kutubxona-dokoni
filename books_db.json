@@ -1,5 +1,12 @@
 [
   {
+    "id": 61,
+    "cat": "Jahon adabiyoti",
+    "title": "Ularga qòyib bering",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798104507504.jpg"
+  },
+  {
     "id": 60,
     "cat": "Jahon adabiyoti",
     "title": "Agar yashasam",
