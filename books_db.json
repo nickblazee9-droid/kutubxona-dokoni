@@ -1,5 +1,12 @@
 [
   {
+    "id": 25,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Mehrobdan chayon",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088102642.jpg"
+  },
+  {
     "id": 24,
     "cat": "Jahon adabiyoti",
     "title": "Meni kuchliroq sev",
