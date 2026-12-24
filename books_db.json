@@ -1,5 +1,12 @@
 [
   {
+    "id": 95,
+    "cat": "Jahon adabiyoti",
+    "title": "Sening aybing emas",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798109914450.jpg"
+  },
+  {
     "id": 94,
     "cat": "O‘zbek adabiyoti",
     "title": "Qizil bogichli maktublar",
