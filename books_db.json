@@ -1,5 +1,12 @@
 [
   {
+    "id": 23,
+    "cat": "Jahon adabiyoti",
+    "title": "Yoz bulutlari",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088031666.jpg"
+  },
+  {
     "id": 22,
     "cat": "Shaxsiy rivojlanish",
     "title": "diqqat",
