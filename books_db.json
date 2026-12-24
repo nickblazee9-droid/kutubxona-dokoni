@@ -1,5 +1,12 @@
 [
   {
+    "id": 29,
+    "cat": "Jahon adabiyoti",
+    "title": "Don Kixotning sarguzashtlari",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798088268002.jpg"
+  },
+  {
     "id": 28,
     "cat": "O‘zbek adabiyoti",
     "title": "Navoiy",
