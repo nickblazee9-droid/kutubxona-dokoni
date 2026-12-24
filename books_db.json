@@ -1,5 +1,12 @@
 [
   {
+    "id": 85,
+    "cat": "Jahon adabiyoti",
+    "title": "Qulogim senda qizim",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798108334960.jpg"
+  },
+  {
     "id": 84,
     "cat": "Jahon adabiyoti",
     "title": "Meni tashlab ketding",
