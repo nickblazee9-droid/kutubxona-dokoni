@@ -1,5 +1,12 @@
 [
   {
+    "id": 76,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Qatlnoma",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798106817227.jpg"
+  },
+  {
     "id": 75,
     "cat": "O‘zbek adabiyoti",
     "title": "Qatlnoma",
