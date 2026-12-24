@@ -1,5 +1,12 @@
 [
   {
+    "id": 81,
+    "cat": "Jahon adabiyoti",
+    "title": "Izquvarning inqirozi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798107154292.jpg"
+  },
+  {
     "id": 80,
     "cat": "O‘zbek adabiyoti",
     "title": "Ko’hna Afsona",
