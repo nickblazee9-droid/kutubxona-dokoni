@@ -1,5 +1,12 @@
 [
   {
+    "id": 82,
+    "cat": "Jahon adabiyoti",
+    "title": "Sirli qotillik qissasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798107246073.jpg"
+  },
+  {
     "id": 81,
     "cat": "Jahon adabiyoti",
     "title": "Izquvarning inqirozi",
