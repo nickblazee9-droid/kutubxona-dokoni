@@ -1,5 +1,12 @@
 [
   {
+    "id": 20,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Bir varaqli marketing reja",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798087394261.jpg"
+  },
+  {
     "id": 19,
     "cat": "Jahon adabiyoti",
     "title": "Men borliqman mening ismim ayol",
