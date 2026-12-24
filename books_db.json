@@ -1,5 +1,12 @@
 [
   {
+    "id": 35,
+    "cat": "Jahon adabiyoti",
+    "title": "Garov",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798089001320.jpg"
+  },
+  {
     "id": 34,
     "cat": "O‘zbek adabiyoti",
     "title": "Ikki eshik orasi",
