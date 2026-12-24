@@ -1,5 +1,12 @@
 [
   {
+    "id": 53,
+    "cat": "Jahon adabiyoti",
+    "title": "Bilganingizda edi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798099615786.jpg"
+  },
+  {
     "id": 52,
     "cat": "Jahon adabiyoti",
     "title": "Maxfiy urush",
