@@ -1,5 +1,12 @@
 [
   {
+    "id": 102,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Urush farzandi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798110488911.jpg"
+  },
+  {
     "id": 101,
     "cat": "O‘zbek adabiyoti",
     "title": "Kimning tashvishi yoq",
