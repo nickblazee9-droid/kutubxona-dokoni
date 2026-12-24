@@ -1,5 +1,12 @@
 [
   {
+    "id": 56,
+    "cat": "Jahon adabiyoti",
+    "title": "Arosat",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798103894971.jpg"
+  },
+  {
     "id": 55,
     "cat": "Jahon adabiyoti",
     "title": "Turfa olamlar",
