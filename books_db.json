@@ -1,5 +1,12 @@
 [
   {
+    "id": 71,
+    "cat": "Jahon adabiyoti",
+    "title": "Shaxmat ustidagi qotillik",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798105676321.jpg"
+  },
+  {
     "id": 70,
     "cat": "Jahon adabiyoti",
     "title": "Lanatlangan qiz",
