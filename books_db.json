@@ -1,5 +1,12 @@
 [
   {
+    "id": 110,
+    "cat": "Jahon adabiyoti",
+    "title": "1984",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798283066802.jpg"
+  },
+  {
     "id": 109,
     "cat": "Jahon adabiyoti",
     "title": "Qashqirlar makoni",
