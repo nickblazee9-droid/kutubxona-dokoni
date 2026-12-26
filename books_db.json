@@ -1,5 +1,12 @@
 [
   {
+    "id": 104,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Yolgon psixologiyasi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798282131304.jpg"
+  },
+  {
     "id": 103,
     "cat": "Jahon adabiyoti",
     "title": "Chol va dengiz",
