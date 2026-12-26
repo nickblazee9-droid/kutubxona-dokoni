@@ -1,5 +1,12 @@
 [
   {
+    "id": 112,
+    "cat": "Jahon adabiyoti",
+    "title": "Drakula",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798283252209.jpg"
+  },
+  {
     "id": 111,
     "cat": "Diniy kitoblar",
     "title": "Yusufning qizi",
