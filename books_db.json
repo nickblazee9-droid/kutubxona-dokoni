@@ -1,5 +1,12 @@
 [
   {
+    "id": 114,
+    "cat": "Jahon adabiyoti",
+    "title": "Gannibalning yuksalishi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798283370998.jpg"
+  },
+  {
     "id": 113,
     "cat": "Jahon adabiyoti",
     "title": "1500yillik mahbuslar",
