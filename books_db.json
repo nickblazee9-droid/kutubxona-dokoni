@@ -1,5 +1,12 @@
 [
   {
+    "id": 123,
+    "cat": "Jahon adabiyoti",
+    "title": "Kambagallar",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798284369748.jpg"
+  },
+  {
     "id": 122,
     "cat": "Jahon adabiyoti",
     "title": "Yer ostidan maktublar",
