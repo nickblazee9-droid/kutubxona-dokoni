@@ -1,5 +1,12 @@
 [
   {
+    "id": 120,
+    "cat": "Jahon adabiyoti",
+    "title": "Uzrnoma",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798283885991.jpg"
+  },
+  {
     "id": 119,
     "cat": "Diniy kitoblar",
     "title": "Qalbingni xaromdan saqla",
