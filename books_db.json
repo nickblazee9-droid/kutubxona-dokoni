@@ -1,5 +1,12 @@
 [
   {
+    "id": 105,
+    "cat": "Shaxsiy rivojlanish",
+    "title": "Yumshoq kuch",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798282595110.jpg"
+  },
+  {
     "id": 104,
     "cat": "Shaxsiy rivojlanish",
     "title": "Yolgon psixologiyasi",
