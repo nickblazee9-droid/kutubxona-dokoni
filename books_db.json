@@ -1,5 +1,12 @@
 [
   {
+    "id": 125,
+    "cat": "Jahon adabiyoti",
+    "title": "HUMAYRO",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798284760454.jpg"
+  },
+  {
     "id": 124,
     "cat": "Jahon adabiyoti",
     "title": "XAY",
