@@ -1,5 +1,12 @@
 [
   {
+    "id": 105,
+    "cat": "Jahon adabiyoti",
+    "title": "2-Jahon urushi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798282699628.jpg"
+  },
+  {
     "id": 104,
     "cat": "Shaxsiy rivojlanish",
     "title": "Yolgon psixologiyasi",
