@@ -1,5 +1,12 @@
 [
   {
+    "id": 127,
+    "cat": "O‘zbek adabiyoti",
+    "title": "Urush farzandi",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798353868351.jpg"
+  },
+  {
     "id": 126,
     "cat": "Jahon adabiyoti",
     "title": "D bòlimi",
