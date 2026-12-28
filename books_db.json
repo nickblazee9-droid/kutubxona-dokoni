@@ -1,5 +1,12 @@
 [
   {
+    "id": 130,
+    "cat": "Diniy kitoblar",
+    "title": "Solihlar izidan",
+    "available": true,
+    "img": "https://raw.githubusercontent.com/nickblazee9-droid/kutubxona-dokoni/main/images/book_1798473583023.jpg"
+  },
+  {
     "id": 129,
     "cat": "Shaxsiy rivojlanish",
     "title": "Xandonpista nazariyasi",
